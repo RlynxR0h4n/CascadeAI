@@ -64,9 +64,6 @@ class DataHavenException(IntegrationException):
     pass
 
 
-class QuaiNetworkException(IntegrationException):
-    """Raised when QUAI Network integration fails."""
-    pass
 
 
 class ElevenLabsException(IntegrationException):

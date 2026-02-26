@@ -48,7 +48,7 @@ async def execute_full_cascade_protocol(
     # Mitigation affects future state visualization only.
     # Probability is historical risk, not post-intervention stability metric.
 
-    # Integrations (concurrent by default, sequential if STRICT_CRYPTO_CHAIN=True)
+    # Integrations (concurrent)
     integration_result = await trigger_sponsor_integrations(cascade_result, incident_id)
 
     # Mitigation (Fix 8) — applied AFTER metrics freeze, AFTER integrations
@@ -87,7 +87,6 @@ async def execute_full_cascade_protocol(
         final_graph_state=final_state,
         mitigation=mitigation,
         datahaven_hash=integration_result.datahaven_hash,
-        quai_transaction_hash=integration_result.quai_transaction_hash,
         audio_paths=integration_result.audio_paths,
         integrations_status=integration_result.integrations_status,
     )

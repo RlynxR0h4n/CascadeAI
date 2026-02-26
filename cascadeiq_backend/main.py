@@ -45,11 +45,22 @@ startup_time: float = 0.0
 
 @app.on_event("startup")
 async def startup():
+    import logging
+    log = logging.getLogger("cascadeiq")
+
     global base_graph, startup_time
     base_graph = build_andhra_pradesh_graph()
     validate_graph(base_graph)  # Phase 1 — fail fast if graph is invalid
     startup_time = time.monotonic()
     asyncio.create_task(broadcaster.broadcast_loop())
+
+    # Log integration configuration at startup for diagnostics
+    log.info(
+        f"[STARTUP] DEBUG={settings.DEBUG} | "
+        f"CASCADE_PROBABILITY_THRESHOLD={settings.CASCADE_PROBABILITY_THRESHOLD} | "
+        f"DATAHAVEN_ENABLED={settings.DATAHAVEN_ENABLED} | "
+        f"ELEVENLABS_ENABLED={settings.ELEVENLABS_ENABLED}"
+    )
 
 
 # Run: uvicorn main:app --reload --port 8000

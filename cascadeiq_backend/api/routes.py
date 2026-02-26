@@ -95,11 +95,6 @@ async def health():
             fallback_enabled=True,
         ),
         IntegrationHealthModel(
-            name="QUAI Network",
-            status="ok" if settings.QUAI_ENABLED else "unreachable",
-            fallback_enabled=True,
-        ),
-        IntegrationHealthModel(
             name="ElevenLabs",
             status="ok" if settings.ELEVENLABS_ENABLED else "unreachable",
             fallback_enabled=True,

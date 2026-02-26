@@ -61,7 +61,7 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         {"id": "kurnool_solar_park",           "name": "Kurnool Ultra Mega Solar Park",             "type": "power", "capacity": 1000.0, "latitude": 15.8281, "longitude": 78.0373, "population_served": 900000},
 
         # ----- Power Substations (5) -----
-        {"id": "hyderabad_main_substation",    "name": "Hyderabad Main Grid Substation",            "type": "power", "capacity": 3500.0, "latitude": 17.3850, "longitude": 78.4867, "population_served": 10000000},
+        {"id": "hyderabad_main_substation",    "name": "Hyderabad Main Grid Substation",            "type": "power", "capacity": 3200.0, "latitude": 17.3850, "longitude": 78.4867, "population_served": 10000000},
         {"id": "vijayawada_substation",        "name": "Vijayawada Grid Substation",                "type": "power", "capacity": 2500.0, "latitude": 16.5062, "longitude": 80.6480, "population_served": 4500000},
         {"id": "visakhapatnam_substation",     "name": "Visakhapatnam Grid Substation",             "type": "power", "capacity": 2200.0, "latitude": 17.6868, "longitude": 83.2185, "population_served": 3500000},
         {"id": "tirupati_substation",          "name": "Tirupati Grid Substation",                  "type": "power", "capacity": 1500.0, "latitude": 13.6288, "longitude": 79.4192, "population_served": 2000000},
@@ -79,9 +79,9 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         {"id": "kurnool_water",                "name": "Kurnool Water Treatment Plant",             "type": "water", "capacity": 350.0,  "latitude": 15.8300, "longitude": 78.0500, "population_served": 1000000},
 
         # ----- Hospitals (8) -----
-        {"id": "gandhi_medical_college",       "name": "Gandhi Medical College & Hospital",         "type": "hospital", "capacity": 1200.0, "latitude": 17.3753, "longitude": 78.4744, "population_served": 3000000},
+        {"id": "gandhi_medical_college",       "name": "Gandhi Medical College & Hospital",         "type": "hospital", "capacity": 1050.0, "latitude": 17.3753, "longitude": 78.4744, "population_served": 3000000},
         {"id": "osmania_general",              "name": "Osmania General Hospital",                  "type": "hospital", "capacity": 1500.0, "latitude": 17.3616, "longitude": 78.4747, "population_served": 3500000},
-        {"id": "nizam_institute",              "name": "Nizam's Institute of Medical Sciences",     "type": "hospital", "capacity": 750.0,  "latitude": 17.3932, "longitude": 78.3914, "population_served": 2000000},
+        {"id": "nizam_institute",              "name": "Nizam's Institute of Medical Sciences",     "type": "hospital", "capacity": 650.0,  "latitude": 17.3932, "longitude": 78.3914, "population_served": 2000000},
         {"id": "kgh_visakhapatnam",            "name": "King George Hospital Visakhapatnam",        "type": "hospital", "capacity": 1100.0, "latitude": 17.7151, "longitude": 83.3036, "population_served": 2500000},
         {"id": "vijayawada_government_hosp",   "name": "Vijayawada Government General Hospital",    "type": "hospital", "capacity": 900.0,  "latitude": 16.5150, "longitude": 80.6300, "population_served": 2000000},
         {"id": "tirupati_svims",               "name": "SVIMS Tirupati",                            "type": "hospital", "capacity": 600.0,  "latitude": 13.6350, "longitude": 79.4190, "population_served": 1500000},
@@ -138,14 +138,11 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
 
     edges = [
         # ----- Power Generation → Substations -----
-        ("nagarjuna_sagar_dam",     "hyderabad_main_substation",    0.7, "Nagarjuna Sagar → Hyderabad grid"),
-        ("nagarjuna_sagar_dam",     "vijayawada_substation",        0.5, "Nagarjuna Sagar → Vijayawada grid"),
-        ("nagarjuna_sagar_dam",     "guntur_substation",            0.4, "Nagarjuna Sagar → Guntur grid"),
+        ("nagarjuna_sagar_dam",     "hyderabad_main_substation",    0.8, "Nagarjuna Sagar → Hyderabad grid"),
         ("srisailam_hydro",         "hyderabad_main_substation",    0.6, "Srisailam → Hyderabad grid"),
         ("srisailam_hydro",         "tirupati_substation",          0.4, "Srisailam → Tirupati grid"),
         ("srisailam_hydro",         "guntur_substation",            0.3, "Srisailam → Guntur grid"),
-        ("ramagundam_thermal",      "hyderabad_main_substation",    0.8, "Ramagundam → Hyderabad grid"),
-        ("ramagundam_thermal",      "visakhapatnam_substation",     0.5, "Ramagundam → Vizag grid"),
+        ("ramagundam_thermal",      "hyderabad_main_substation",    0.9, "Ramagundam → Hyderabad grid"),
         ("simhadri_thermal",        "visakhapatnam_substation",     0.9, "Simhadri → Vizag grid"),
         ("krishnapatnam_thermal",   "tirupati_substation",          0.7, "Krishnapatnam → Tirupati grid"),
         ("krishnapatnam_thermal",   "vijayawada_substation",        0.4, "Krishnapatnam → Vijayawada grid"),
@@ -163,14 +160,14 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         ("hyderabad_main_substation", "warangal_substation",        0.3, "Hyderabad grid → Warangal grid"),
 
         # ----- Substations → Water Systems -----
-        ("hyderabad_main_substation",   "hyderabad_water_main",       0.9, "Hyderabad grid → Hyd water treatment"),
+        ("hyderabad_main_substation",   "hyderabad_water_main",       0.98, "Hyderabad grid → Hyd water treatment"),
         ("visakhapatnam_substation",    "visakhapatnam_water",        0.8, "Vizag grid → Vizag water"),
         ("vijayawada_substation",       "vijayawada_water",           0.8, "Vijayawada grid → Vijayawada water"),
         ("vijayawada_substation",       "irrigation_command_krishna", 0.7, "Vijayawada grid → Krishna irrigation"),
         ("visakhapatnam_substation",    "irrigation_command_godavari",0.6, "Vizag grid → Godavari irrigation"),
         ("tirupati_substation",         "tirupati_water",             0.8, "Tirupati grid → Tirupati water"),
         ("guntur_substation",           "guntur_water",               0.8, "Guntur grid → Guntur water"),
-        ("hyderabad_main_substation",   "kurnool_water",              0.4, "Hyderabad grid → Kurnool water"),
+
 
         # ----- Substations → Hospitals -----
         ("hyderabad_main_substation",   "gandhi_medical_college",     0.9, "Hyderabad grid → Gandhi Hospital"),
@@ -180,7 +177,7 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         ("vijayawada_substation",       "vijayawada_government_hosp", 0.9, "Vijayawada grid → Vijayawada GGH"),
         ("tirupati_substation",         "tirupati_svims",             0.8, "Tirupati grid → SVIMS"),
         ("guntur_substation",           "guntur_government_hosp",     0.8, "Guntur grid → Guntur GGH"),
-        ("hyderabad_main_substation",   "kurnool_general_hosp",       0.5, "Hyderabad grid → Kurnool hospital"),
+
 
         # ----- Substations → Telecom -----
         ("hyderabad_main_substation",   "hyderabad_telecom_main",     0.9, "Hyderabad grid → Hyd telecom"),
@@ -190,7 +187,7 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         ("hyderabad_main_substation",   "fiber_backbone_route_2",     0.6, "Hyderabad grid → Fiber route 2"),
         ("tirupati_substation",         "tirupati_telecom",           0.7, "Tirupati grid → Tirupati telecom"),
         ("guntur_substation",           "guntur_telecom",             0.7, "Guntur grid → Guntur telecom"),
-        ("hyderabad_main_substation",   "kurnool_telecom",            0.4, "Hyderabad grid → Kurnool telecom"),
+
 
         # ----- Substations → Agriculture -----
         ("vijayawada_substation",       "krishna_delta_irrigation",   0.7, "Vijayawada grid → Krishna delta pumps"),
@@ -200,7 +197,6 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         ("hyderabad_main_substation",   "cold_storage_hyderabad",     0.5, "Hyderabad grid → Cold storage"),
         ("tirupati_substation",         "anantapur_irrigation",       0.4, "Tirupati grid → Anantapur pumps"),
         ("tirupati_substation",         "nellore_aquaculture",        0.5, "Tirupati grid → Nellore aquaculture"),
-        ("hyderabad_main_substation",   "agri_cooperative_kurnool",   0.3, "Hyderabad grid → Kurnool agri coop"),
 
         # ----- Substations → Datacenters -----
         ("hyderabad_main_substation",   "hyd_emergency_datacenter",   0.8, "Hyderabad grid → Hyd datacenter"),
@@ -229,9 +225,9 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         ("guntur_water",                "agri_cooperative_guntur",    0.4, "Guntur water → Guntur agri coop"),
 
         # ----- Telecom → Hospitals -----
-        ("hyderabad_telecom_main",      "gandhi_medical_college",     0.2, "Hyd telecom → Gandhi Hospital"),
-        ("hyderabad_telecom_main",      "osmania_general",            0.5, "Hyd telecom → Osmania Hospital"),
-        ("hyderabad_telecom_main",      "nizam_institute",            0.4, "Hyd telecom → NIMS"),
+        ("hyderabad_telecom_main",      "gandhi_medical_college",     0.15, "Hyd telecom → Gandhi Hospital"),
+        ("hyderabad_telecom_main",      "osmania_general",            0.35, "Hyd telecom → Osmania Hospital"),
+        ("hyderabad_telecom_main",      "nizam_institute",            0.3, "Hyd telecom → NIMS"),
         ("visakhapatnam_telecom",       "kgh_visakhapatnam",          0.5, "Vizag telecom → KGH"),
         ("vijayawada_telecom",          "vijayawada_government_hosp", 0.4, "Vijayawada telecom → Vijayawada GGH"),
         ("tirupati_telecom",            "tirupati_svims",             0.4, "Tirupati telecom → SVIMS"),
@@ -285,7 +281,7 @@ def build_andhra_pradesh_graph() -> nx.MultiDiGraph:
         # ----- Additional power → agri direct -----
         ("vijayawada_substation",       "agri_processing_krishna",    0.4, "Vijayawada grid → Krishna agri proc"),
         ("visakhapatnam_substation",    "agri_processing_godavari",   0.4, "Vizag grid → Godavari agri proc"),
-        ("hyderabad_main_substation",   "anantapur_irrigation",       0.3, "Hyderabad grid → Anantapur pumps"),
+
         ("guntur_substation",           "krishna_delta_irrigation",   0.4, "Guntur grid → Krishna delta pumps"),
         ("guntur_substation",           "agri_processing_krishna",    0.3, "Guntur grid → Krishna agri proc"),
 

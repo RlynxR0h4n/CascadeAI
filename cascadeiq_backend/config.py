@@ -5,7 +5,7 @@ from typing import Optional
 class Settings(BaseSettings):
     # ===== Server =====
     APP_NAME: str = "CascadeIQ"
-    DEBUG: bool = False
+    DEBUG: bool = True
     PORT: int = 8000
     HOST: str = "0.0.0.0"
 
@@ -24,12 +24,7 @@ class Settings(BaseSettings):
     DATAHAVEN_ENCRYPTION_KEY: Optional[str] = None
     DATAHAVEN_ENABLED: bool = False
 
-    # ===== QUAI Network (Optional) =====
-    QUAI_RPC_ENDPOINT: Optional[str] = None
-    QUAI_CONTRACT_ADDRESS: Optional[str] = None
-    QUAI_PRIVATE_KEY: Optional[str] = None
-    QUAI_ENABLED: bool = False
-    QUAI_CHAIN_ID: int = 9000
+
 
     # ===== ElevenLabs (Optional) =====
     ELEVENLABS_API_KEY: Optional[str] = None
@@ -39,7 +34,7 @@ class Settings(BaseSettings):
 
     # ===== Cascade Engine (Tunable) =====
     FAILURE_THRESHOLD_MULTIPLIER: float = 1.2
-    CASCADE_PROBABILITY_THRESHOLD: float = 75.0
+    CASCADE_PROBABILITY_THRESHOLD: float = 40.0
     
     MAX_CASCADE_WAVES: int = 5
     SIMULATION_TIMEOUT_MS: int = 200
@@ -58,16 +53,8 @@ class Settings(BaseSettings):
 
     # ===== Integration Timeouts (seconds) — HARDENING =====
     DATAHAVEN_TIMEOUT: float = 2.0
-    QUAI_TIMEOUT: float = 2.0
     ELEVENLABS_TIMEOUT: float = 3.0
 
-    # ===== Cryptographic Sequencing — Whitepaper Mode =====
-    # When False (default): integrations run concurrently via asyncio.gather().
-    #   QUAI receives datahaven_hash="pending" (hackathon/demo mode).
-    # When True: integrations run sequentially — DataHaven first, then QUAI
-    #   with the real datahaven_hash, then ElevenLabs. Sacrifices latency
-    #   for cryptographic chain purity. Still bounded by per-integration timeouts.
-    STRICT_CRYPTO_CHAIN: bool = False
 
     # ===== Telemetry =====
     TELEMETRY_INTERVAL_SECONDS: float = 2.0

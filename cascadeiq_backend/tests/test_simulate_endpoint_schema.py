@@ -75,8 +75,6 @@ async def test_simulate_returns_valid_schema(base_graph):
     assert "datahaven_hash" in data
     assert isinstance(data["datahaven_hash"], str)
 
-    assert "quai_transaction_hash" in data
-    assert isinstance(data["quai_transaction_hash"], str)
 
     assert "audio_paths" in data
     assert isinstance(data["audio_paths"], dict)

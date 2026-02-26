@@ -21,7 +21,8 @@
       "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -m pytest tests/ -v --tb=short)",
       "Bash(# Check audit trail was written echo \"\"=== Audit trail ===\"\" && cat /c/Users/kashi/CASCADEIO/cascadeiq_backend/logs/audit_trail.jsonl)",
       "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -m json.tool)",
-      "Bash(curl -s -X POST http://localhost:8765/simulate/fake_node)"
+      "Bash(curl -s -X POST http://localhost:8765/simulate/fake_node)",
+      "Bash(curl -s http://localhost:8000/health)"
     ]
   }
 }

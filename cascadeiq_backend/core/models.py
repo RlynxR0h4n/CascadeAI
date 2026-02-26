@@ -59,8 +59,6 @@ class MitigationResultModel(BaseModel):                 # FIX 8 — NEW
 class IntegrationResultModel(BaseModel):                 # FIX 7 — incident_id added
     incident_id: str                                     # uuid4
     datahaven_hash: str
-    quai_transaction_hash: str
-    quai_block_number: int
     audio_paths: Dict[str, str]
     integrations_status: Dict[str, str]
 
@@ -77,7 +75,6 @@ class CascadeResponseModel(BaseModel):
     final_graph_state: GraphStateModel
     mitigation: MitigationResultModel                    # FIX 8 — structured mitigation
     datahaven_hash: str
-    quai_transaction_hash: str
     audio_paths: Dict[str, str]
     integrations_status: Dict[str, str]
 
