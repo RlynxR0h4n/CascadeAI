@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"from config import settings; print\\(f''APP_NAME={settings.APP_NAME}, STRICT_CRYPTO_CHAIN={settings.STRICT_CRYPTO_CHAIN}''\\); from utils.exceptions import NodeNotFoundException, SimulationTimeoutException; print\\(''All exceptions imported OK''\\)\")",
+      "Bash(where python)",
+      "Bash(pip show pydantic-settings)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" --version)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -c \"from config import settings; print\\(f''APP_NAME={settings.APP_NAME}, STRICT_CRYPTO_CHAIN={settings.STRICT_CRYPTO_CHAIN}''\\); from utils.exceptions import NodeNotFoundException, SimulationTimeoutException; print\\(''All exceptions imported OK''\\)\")",
+      "Bash(export PY=\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\")",
+      "Bash(echo \"PY set to $PY\")",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -c \":*)",
+      "Bash(curl -s http://localhost:8765/graph)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f''Nodes: {d[\"\"total_nodes\"\"]}, Edges: {d[\"\"total_edges\"\"]}, Health: {d[\"\"system_health_percent\"\"]}%''\\)\")",
+      "Bash(curl -s -X POST http://localhost:8765/simulate/vijayawada_substation)",
+      "Bash(curl -s http://localhost:8765/adversarial)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f''Status: {d}''\\)\")",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f''from_cache: {d[\"\"from_cache\"\"]}''\\)\")",
+      "Bash(# Kill the test server tasklist //FI \"\"IMAGENAME eq python.exe\"\" //FO CSV)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -m pytest --version)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -m pip install pytest pytest-asyncio --quiet)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -m pytest tests/ -v --tb=short)",
+      "Bash(# Check audit trail was written echo \"\"=== Audit trail ===\"\" && cat /c/Users/kashi/CASCADEIO/cascadeiq_backend/logs/audit_trail.jsonl)",
+      "Bash(\"C:\\\\Users\\\\kashi\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:8765/simulate/fake_node)"
+    ]
+  }
+}
